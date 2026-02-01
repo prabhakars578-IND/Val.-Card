@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine?</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 25px 40px;
+      border-radius: 20px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    h1 {
+      color: #e91e63;
+      margin-bottom: 10px;
+    }
+
+    .name {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .buttons {
+      margin-top: 25px;
+      position: relative;
+      height: 110px;
+    }
+
+    button {
+      padding: 10px 22px;
+      font-size: 16px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.15s ease;
+      position: absolute;
+      user-select: none;
+    }
+
+    #yesBtn {
+      background: #4caf50;
+      color: white;
+      left: 40px;
+      top: 40px;
+    }
+
+    #noBtn {
+      background: #f44336;
+      color: white;
+      right: 40px;
+      top: 40px;
+    }
+
+    .heart {
+      font-size: 40px;
+      margin-bottom: 5px;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="heart">❤❤</div>
+    <h1>Anuradha, will you be my Valentine?</h1>
+    <div class="name">Just one right answer 😌</div>
+
+    <div class="buttons" id="btnArea">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const area = document.getElementById('btnArea');
+
+    function moveNoButton() {
+      const areaRect = area.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = areaRect.width - btnRect.width;
+      const maxY = areaRect.height - btnRect.height;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+    }
+
+    // Always runs away
+    ['mouseenter', 'mouseover', 'touchstart', 'pointerdown', 'focus', 'mousedown'].forEach(evt => {
+      noBtn.addEventListener(evt, moveNoButton);
+    });
+
+    document.getElementById('yesBtn').addEventListener('click', () => {
+      document.body.innerHTML = `
+        <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:linear-gradient(135deg,#ff9a9e,#fad0c4);font-family:Segoe UI,sans-serif;">
+          <div style="background:white;padding:30px;border-radius:20px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,0.15);">
+            <h1 style="color:#e91e63;">Yay Anuradha! ❤❤</h1>
+            <p style="font-size:18px;">That’s like LBSNAA 😘</p>
+          </div>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
